@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "beta": 20.0,
+  "M": 4096,
+  "mix": 0.3,
+  "kappa": [
+    0.0,
+    0.3,
+    1.0,
+    3.0
+  ],
+  "n_iter": 160,
+  "asymmetry_at_160": 1.2984058272991206e-13,
+  "final_asymmetry": 1.2984058272991206e-13,
+  "final_step": 8.412714969097124e-14,
+  "max_dev_from_syk": 1.297850715786808e-13,
+  "deviation_at_160": 1.297850715786808e-13,
+  "colour_symmetric_deviation": 1.1102230246251565e-16,
+  "energy": -0.04018416200804743,
+  "k_min": -1.3725173571941054,
+  "traceless_k_max": 0.45750578573136846,
+  "predicted_rate": 0.8372517357194106,
+  "measured_rate": 0.8372534236539649,
+  "rate_fit_window": [
+    70,
+    125
+  ],
+  "traceless_channel_error": 1.734723475976807e-17,
+  "singlet_channel_error": 5.551115123125783e-17,
+  "runtime_s": 0.2666548010020051
+}

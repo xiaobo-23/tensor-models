@@ -1,0 +1,15 @@
+[0] Config.pm:328> INFO - This is Biber 2.21
+[0] Config.pm:331> INFO - Logfile is 'build/sd_tutorial.blg'
+[29] biber:342> INFO - === Tue Dec  8, 2026, 00:16:48
+[37] Biber.pm:421> INFO - Reading 'build/sd_tutorial.bcf'
+[79] Biber.pm:1002> INFO - Found 14 citekeys in bib section 0
+[87] Biber.pm:4487> INFO - Processing section 0
+[93] Biber.pm:4678> INFO - Looking for bibtex file 'sd.bib' for section 0
+[94] bibtex.pm:1713> INFO - LaTeX decoding ...
+[101] bibtex.pm:1519> INFO - Found BibTeX data source 'sd.bib'
+[204] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[204] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[204] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[204] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[213] bbl.pm:676> INFO - Writing 'build/sd_tutorial.bbl' with encoding 'UTF-8'
+[216] bbl.pm:779> INFO - Output to build/sd_tutorial.bbl

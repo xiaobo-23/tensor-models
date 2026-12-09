@@ -1,0 +1,570 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{Baym1962}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=dd73b913b674eceb3652645d7b26656a}{%
+           family={Baym},
+           familyi={B\bibinitperiod},
+           given={Gordon},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{fullhash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{fullhashraw}{dd73b913b674eceb3652645d7b26656a}
+      \strng{bibnamehash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{authorbibnamehash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{authornamehash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{authorfullhash}{dd73b913b674eceb3652645d7b26656a}
+      \strng{authorfullhashraw}{dd73b913b674eceb3652645d7b26656a}
+      \field{labelalpha}{Bay62}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Phys. Rev.}
+      \field{title}{Self-Consistent Approximations in Many-Body Systems}
+      \field{volume}{127}
+      \field{year}{1962}
+      \field{pages}{1391\bibrangedash 1401}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1103/PhysRev.127.1391
+      \endverb
+    \endentry
+    \entry{BaymKadanoff1961}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=dd73b913b674eceb3652645d7b26656a}{%
+           family={Baym},
+           familyi={B\bibinitperiod},
+           given={Gordon},
+           giveni={G\bibinitperiod}}}%
+        {{hash=1317f7ff4e0b4a73668c1eab95986be9}{%
+           family={Kadanoff},
+           familyi={K\bibinitperiod},
+           given={Leo\bibnamedelima P.},
+           giveni={L\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \strng{namehash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{fullhash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{fullhashraw}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{bibnamehash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{authorbibnamehash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{authornamehash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{authorfullhash}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \strng{authorfullhashraw}{fceb036ac77ee7324c3a45b3cb3ecf66}
+      \field{labelalpha}{BK61}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Phys. Rev.}
+      \field{title}{Conservation Laws and Correlation Functions}
+      \field{volume}{124}
+      \field{year}{1961}
+      \field{pages}{287\bibrangedash 299}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1103/PhysRev.124.287
+      \endverb
+    \endentry
+    \entry{BonzomEtAl2011}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=c1d1f6fe265e94fb26028f36ae03ea6f}{%
+           family={Bonzom},
+           familyi={B\bibinitperiod},
+           given={Valentin},
+           giveni={V\bibinitperiod}}}%
+        {{hash=00698179708f3a0e7ae615d399a10885}{%
+           family={Gurau},
+           familyi={G\bibinitperiod},
+           given={Razvan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=6a36355a7ce3670992ebc48059fa8b9a}{%
+           family={Riello},
+           familyi={R\bibinitperiod},
+           given={Aldo},
+           giveni={A\bibinitperiod}}}%
+        {{hash=1ab1bc601f709ed7b1372a1396726cc8}{%
+           family={Rivasseau},
+           familyi={R\bibinitperiod},
+           given={Vincent},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{8486fc59c6a14d2ef2132543b7c52b28}
+      \strng{fullhash}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \strng{fullhashraw}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \strng{bibnamehash}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \strng{authorbibnamehash}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \strng{authornamehash}{8486fc59c6a14d2ef2132543b7c52b28}
+      \strng{authorfullhash}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \strng{authorfullhashraw}{7177a6bb02b1663b7c5e88ef08314ad5}
+      \field{labelalpha}{Bon+11}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Nucl. Phys. B}
+      \field{title}{Critical behavior of colored tensor models in the large {$N$} limit}
+      \field{volume}{853}
+      \field{year}{2011}
+      \field{pages}{174\bibrangedash 195}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1016/j.nuclphysb.2011.07.022
+      \endverb
+      \verb{eprint}
+      \verb 1105.3122
+      \endverb
+    \endentry
+    \entry{CornwallJackiwTomboulis1974}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=6c63658892cf8bfd3bf7507f10c9a428}{%
+           family={Cornwall},
+           familyi={C\bibinitperiod},
+           given={John\bibnamedelima M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=0ec65e8ed5e1bf0155f2711bc8aa0828}{%
+           family={Jackiw},
+           familyi={J\bibinitperiod},
+           given={R.},
+           giveni={R\bibinitperiod}}}%
+        {{hash=d43d9149557e61dd7ec7377b90116f73}{%
+           family={Tomboulis},
+           familyi={T\bibinitperiod},
+           given={E.},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{aa1efa0ac04aa84b9726f9789c71ca8d}
+      \strng{fullhash}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \strng{fullhashraw}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \strng{bibnamehash}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \strng{authorbibnamehash}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \strng{authornamehash}{aa1efa0ac04aa84b9726f9789c71ca8d}
+      \strng{authorfullhash}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \strng{authorfullhashraw}{b42c3cf3f27eec66340b5d7bf7fcdb59}
+      \field{labelalpha}{CJT74}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Phys. Rev. D}
+      \field{title}{Effective action for composite operators}
+      \field{volume}{10}
+      \field{year}{1974}
+      \field{pages}{2428\bibrangedash 2445}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1103/PhysRevD.10.2428
+      \endverb
+    \endentry
+    \entry{GrossRosenhaus2016}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=77e5d773d459c6212a6531f46411c09c}{%
+           family={Gross},
+           familyi={G\bibinitperiod},
+           given={David\bibnamedelima J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=b5590d4162511dd13de2d492cb72ef2b}{%
+           family={Rosenhaus},
+           familyi={R\bibinitperiod},
+           given={Vladimir},
+           giveni={V\bibinitperiod}}}%
+      }
+      \strng{namehash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{fullhash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{fullhashraw}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{bibnamehash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{authorbibnamehash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{authornamehash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{authorfullhash}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \strng{authorfullhashraw}{9d0d45de5bf76e2d9d21593ad4fedc84}
+      \field{labelalpha}{GR17}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{JHEP}
+      \field{title}{A Generalization of {Sachdev-Ye-Kitaev}}
+      \field{volume}{02}
+      \field{year}{2017}
+      \field{pages}{093}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/JHEP02(2017)093
+      \endverb
+      \verb{eprint}
+      \verb 1610.01569
+      \endverb
+    \endentry
+    \entry{KayeEtAl2021}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=e08d9a03f59e23834a75822e5f638036}{%
+           family={Kaye},
+           familyi={K\bibinitperiod},
+           given={Jason},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a7f7ed2f9b03fb5406904986cf83c202}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Kun},
+           giveni={K\bibinitperiod}}}%
+        {{hash=24933bf4d01ed99c5ec8abab3d3153ed}{%
+           family={Parcollet},
+           familyi={P\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{be812809300f3aaa653c9ed2d29a238d}
+      \strng{fullhash}{7856b50f26887c7f7cced482fdf24e8e}
+      \strng{fullhashraw}{7856b50f26887c7f7cced482fdf24e8e}
+      \strng{bibnamehash}{7856b50f26887c7f7cced482fdf24e8e}
+      \strng{authorbibnamehash}{7856b50f26887c7f7cced482fdf24e8e}
+      \strng{authornamehash}{be812809300f3aaa653c9ed2d29a238d}
+      \strng{authorfullhash}{7856b50f26887c7f7cced482fdf24e8e}
+      \strng{authorfullhashraw}{7856b50f26887c7f7cced482fdf24e8e}
+      \field{labelalpha}{KCP22}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Phys. Rev. B}
+      \field{title}{Discrete {Lehmann} representation of imaginary time {Green's} functions}
+      \field{volume}{105}
+      \field{year}{2022}
+      \field{pages}{235115}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevB.105.235115
+      \endverb
+      \verb{eprint}
+      \verb 2107.13094
+      \endverb
+    \endentry
+    \entry{KitaevSuh2017}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=59949d44a3903dfabb88bff3220ff2e0}{%
+           family={Kitaev},
+           familyi={K\bibinitperiod},
+           given={Alexei},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b0ebb44c5d31ed9fe999f1420015cc8b}{%
+           family={Suh},
+           familyi={S\bibinitperiod},
+           given={S.\bibnamedelimi Josephine},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{fullhash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{fullhashraw}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{bibnamehash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{authorbibnamehash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{authornamehash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{authorfullhash}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \strng{authorfullhashraw}{ea75d5b8ba6ff9df0a34a5e3606e9dcf}
+      \field{labelalpha}{KS18}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{JHEP}
+      \field{title}{The soft mode in the {Sachdev-Ye-Kitaev} model and its gravity dual}
+      \field{volume}{05}
+      \field{year}{2018}
+      \field{pages}{183}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/JHEP05(2018)183
+      \endverb
+      \verb{eprint}
+      \verb 1711.08467
+      \endverb
+    \endentry
+    \entry{KlebanovTarnopolsky2016}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ccd3eedfa28a855ec3f0c1c9d15c8e18}{%
+           family={Klebanov},
+           familyi={K\bibinitperiod},
+           given={Igor\bibnamedelima R.},
+           giveni={I\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=2ac325e2389930b387567ed57397ec1f}{%
+           family={Tarnopolsky},
+           familyi={T\bibinitperiod},
+           given={Grigory},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{fullhash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{fullhashraw}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{bibnamehash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{authorbibnamehash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{authornamehash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{authorfullhash}{b9f020ec8ad4e1760ae1b270818f0777}
+      \strng{authorfullhashraw}{b9f020ec8ad4e1760ae1b270818f0777}
+      \field{labelalpha}{KT17}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Phys. Rev. D}
+      \field{title}{Uncolored Random Tensors, Melon Diagrams, and the {Sachdev-Ye-Kitaev} Models}
+      \field{volume}{95}
+      \field{year}{2017}
+      \field{pages}{046004}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevD.95.046004
+      \endverb
+      \verb{eprint}
+      \verb 1611.08915
+      \endverb
+    \endentry
+    \entry{KnollKeyes2004}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=2f1a47451a41b1c79b47e1cbfa3fb2d7}{%
+           family={Knoll},
+           familyi={K\bibinitperiod},
+           given={D.\bibnamedelimi A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=df345b50ab2dc288d93191b0b5c9b597}{%
+           family={Keyes},
+           familyi={K\bibinitperiod},
+           given={D.\bibnamedelimi E.},
+           giveni={D\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \strng{namehash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{fullhash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{fullhashraw}{772957522a38f2d2e00a00e966c888a6}
+      \strng{bibnamehash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{authorbibnamehash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{authornamehash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{authorfullhash}{772957522a38f2d2e00a00e966c888a6}
+      \strng{authorfullhashraw}{772957522a38f2d2e00a00e966c888a6}
+      \field{labelalpha}{KK04}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Computational Physics}
+      \field{number}{2}
+      \field{title}{Jacobian-free {Newton--Krylov} methods: a survey of approaches and applications}
+      \field{volume}{193}
+      \field{year}{2004}
+      \field{pages}{357\bibrangedash 397}
+      \range{pages}{41}
+      \verb{doi}
+      \verb 10.1016/j.jcp.2003.08.010
+      \endverb
+    \endentry
+    \entry{LuttingerWard1960}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=3242c0e40b01de9395a2932b3bbd720e}{%
+           family={Luttinger},
+           familyi={L\bibinitperiod},
+           given={J.\bibnamedelimi M.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=eb2469c6b7d20b7a6875adfa436fccbe}{%
+           family={Ward},
+           familyi={W\bibinitperiod},
+           given={J.\bibnamedelimi C.},
+           giveni={J\bibinitperiod\bibinitdelim C\bibinitperiod}}}%
+      }
+      \strng{namehash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{fullhash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{fullhashraw}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{bibnamehash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{authorbibnamehash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{authornamehash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{authorfullhash}{26fb13ff15c9589f94100ea50d7b4f75}
+      \strng{authorfullhashraw}{26fb13ff15c9589f94100ea50d7b4f75}
+      \field{labelalpha}{LW60}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Phys. Rev.}
+      \field{title}{Ground-State Energy of a Many-Fermion System. {II}}
+      \field{volume}{118}
+      \field{year}{1960}
+      \field{pages}{1417\bibrangedash 1427}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1103/PhysRev.118.1417
+      \endverb
+    \endentry
+    \entry{MaldacenaStanford2016}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=d611177a3d8f74b52d7eb08ae1e6e54e}{%
+           family={Maldacena},
+           familyi={M\bibinitperiod},
+           given={Juan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e4990c1de0430bbef862867f2a4a3db7}{%
+           family={Stanford},
+           familyi={S\bibinitperiod},
+           given={Douglas},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{fullhash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{fullhashraw}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{bibnamehash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{authorbibnamehash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{authornamehash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{authorfullhash}{2dc8280d71fa9cf6607187b1761f46cc}
+      \strng{authorfullhashraw}{2dc8280d71fa9cf6607187b1761f46cc}
+      \field{labelalpha}{MS16}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Phys. Rev. D}
+      \field{title}{Remarks on the {Sachdev-Ye-Kitaev} model}
+      \field{volume}{94}
+      \field{year}{2016}
+      \field{pages}{106002}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1103/PhysRevD.94.106002
+      \endverb
+      \verb{eprint}
+      \verb 1604.07818
+      \endverb
+    \endentry
+    \entry{VidbergSerene1977}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=6f44cda5a3719cc525b608e4f02d3296}{%
+           family={Vidberg},
+           familyi={V\bibinitperiod},
+           given={H.\bibnamedelimi J.},
+           giveni={H\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=f1c2405feaa0dbcfe818b903155302d4}{%
+           family={Serene},
+           familyi={S\bibinitperiod},
+           given={J.\bibnamedelimi W.},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+      }
+      \strng{namehash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{fullhash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{fullhashraw}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{bibnamehash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{authorbibnamehash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{authornamehash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{authorfullhash}{2035c292a40eec1bb432249d3a0c7969}
+      \strng{authorfullhashraw}{2035c292a40eec1bb432249d3a0c7969}
+      \field{labelalpha}{VS77}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Low Temperature Physics}
+      \field{number}{3--4}
+      \field{title}{Solving the {Eliashberg} equations by means of {$N$}-point {Padé} approximants}
+      \field{volume}{29}
+      \field{year}{1977}
+      \field{pages}{179\bibrangedash 192}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1007/BF00655090
+      \endverb
+    \endentry
+    \entry{WalkerNi2011}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=68de9bf937666e3f214e9f6884d4313f}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={Homer\bibnamedelima F.},
+           giveni={H\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=01462f103b263693c27b098894913599}{%
+           family={Ni},
+           familyi={N\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{fullhash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{fullhashraw}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{bibnamehash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{authorbibnamehash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{authornamehash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{authorfullhash}{29088b7e969074f99e0532888c7c6d9d}
+      \strng{authorfullhashraw}{29088b7e969074f99e0532888c7c6d9d}
+      \field{labelalpha}{WN11}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{SIAM Journal on Numerical Analysis}
+      \field{number}{4}
+      \field{title}{Anderson Acceleration for Fixed-Point Iterations}
+      \field{volume}{49}
+      \field{year}{2011}
+      \field{pages}{1715\bibrangedash 1735}
+      \range{pages}{21}
+      \verb{doi}
+      \verb 10.1137/10078356X
+      \endverb
+    \endentry
+    \entry{Witten2016}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=499139cc4d3fda9ba3955fa766a07270}{%
+           family={Witten},
+           familyi={W\bibinitperiod},
+           given={Edward},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{fullhash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{fullhashraw}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{bibnamehash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{authorbibnamehash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{authornamehash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{authorfullhash}{499139cc4d3fda9ba3955fa766a07270}
+      \strng{authorfullhashraw}{499139cc4d3fda9ba3955fa766a07270}
+      \field{labelalpha}{Wit19}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{J. Phys. A}
+      \field{title}{An {SYK}-Like Model Without Disorder}
+      \field{volume}{52}
+      \field{year}{2019}
+      \field{pages}{474002}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1088/1751-8121/ab3752
+      \endverb
+      \verb{eprint}
+      \verb 1610.09758
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

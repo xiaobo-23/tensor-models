@@ -1,0 +1,37 @@
+{
+  "verified_date": "2026-12-07",
+  "references": [
+    {
+      "key": "MaldacenaStanford2016",
+      "metadata_opened": ["https://arxiv.org/abs/1604.07818", "https://doi.org/10.1103/PhysRevD.94.106002"],
+      "full_text_opened": "https://arxiv.org/html/1604.07818v1",
+      "used_for": "conformal kernel, weighted iteration, thermodynamics, real-frequency SD",
+      "notes": "Published title Remarks differs from arXiv Comments. HTML-v1 numbering differs from the arXiv-v1 PDF (independently checked by theory); B cites sections/Appendix G without equation numbers. Journal equation numbering was not checked."
+    },
+    {
+      "key": "WalkerNi2011",
+      "metadata_opened": ["https://api.crossref.org/works/10.1137/10078356X"],
+      "used_for": "Anderson acceleration and its local connection to Krylov methods",
+      "notes": "Publisher access returned 403; Crossref supplied authors, title, pages and abstract. No literature numerical result quoted."
+    },
+    {
+      "key": "KnollKeyes2004",
+      "metadata_opened": ["https://doi.org/10.1016/j.jcp.2003.08.010", "https://api.crossref.org/works/10.1016/j.jcp.2003.08.010"],
+      "used_for": "Newton-Krylov algorithm reference",
+      "notes": "No literature numerical result quoted; all timings and iteration counts measured by script 11."
+    },
+    {
+      "key": "VidbergSerene1977",
+      "metadata_opened": ["https://api.crossref.org/works/10.1007/BF00655090"],
+      "used_for": "multipoint Pade algorithm attribution",
+      "notes": "Publisher DOI redirect returned 406; Crossref supplied metadata. No literature numerical result quoted."
+    },
+    {
+      "key": "KayeEtAl2021",
+      "metadata_opened": ["https://arxiv.org/abs/2107.13094", "https://doi.org/10.1103/PhysRevB.105.235115"],
+      "full_text_opened": "https://arxiv.org/html/2107.13094v2",
+      "used_for": "DLR representation rank O(log(beta omega_max) log(1/epsilon)); Introduction and abstract",
+      "notes": "DLR is mentioned, not implemented or benchmarked here."
+    }
+  ]
+}

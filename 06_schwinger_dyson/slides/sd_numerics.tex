@@ -1,0 +1,380 @@
+\section{Solving the Schwinger--Dyson equations}
+\input{sd_num_numbers.tex}
+
+\begin{frame}[fragile]{Turn the integral equation into a controlled discrete problem}
+\label{sd:num:grid}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\fontsize{6.5}{7.3}\selectfont
+\begin{verbatim}
+import numpy as np
+from sdlib import MatsubaraGrid
+beta, J, M, x = 20., 1., 4096, 0.5
+g = MatsubaraGrid(beta, M)
+w = g.wn[None, :]
+G0w = 1j / w
+def dyson(G):
+    S = 1j * g.t2w(J**2 * G**3).imag
+    return 1 / (-1j*w - S)
+z = dyson(np.full((1, M), 0.5))
+for it in range(5000):
+    G = 0.5 + g.w2t(z - G0w).real
+    fz = dyson(G)
+    residual = np.linalg.norm(fz-z)/np.sqrt(M)
+    if residual < 1e-11:
+        z = fz
+        break
+    z = (1-x)*z + x*fz
+else:
+    raise RuntimeError("not converged")
+G = 0.5 + g.w2t(z-G0w).real
+E = -J**2/4 * g.d * np.sum(G**4)
+\end{verbatim}
+\end{column}
+\begin{column}{0.43\textwidth}
+\footnotesize
+\textbf{Keep the UV physics; accelerate only the iteration.}
+\keyeq{$\tau_j=(j+\half)\beta/M,\quad
+ \omega_n=(2n+1)\pi/\beta.$}
+\begin{itemize}\setlength\itemsep{2pt}
+\item Midpoints avoid the Majorana jump.
+\item Transform $G-G_0$, then restore $G_0(\tau)=1/2$ \emph{exactly}.
+\item Two FFTs per map evaluation:
+ $\bigO{M\log M}$, not exponential in $N$.
+\item Here: one $q=4$ class; Section C supplies the class/weight dictionary.
+\end{itemize}
+\caveat{\footnotesize Stop on the \emph{unmixed RMS Matsubara residual}; a small damped step alone is not convergence.}
+\codepath{06\_schwinger\_dyson/code/sdlib.py}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Plain iteration fails at a measurable temperature}
+\label{sd:num:plain}
+\begin{columns}[T]
+\begin{column}{0.64\textwidth}
+\includegraphics[width=\linewidth]{sd_num_plain}
+\codepath{06\_schwinger\_dyson/code/10\_stability.py}
+\end{column}
+\begin{column}{0.33\textwidth}
+\footnotesize
+Plain means $G_{j+1}=F[G_j]$, with no damping.
+
+\numbers{For SYK$_4$, $J=1$:
+ \[\beta J_* \simeq \sdnumThreshold.\]}
+This is the \textbf{local stability boundary}, found from $k_{\min}=-1$ and refined in $\dd\tau$.
+
+\begin{itemize}\setlength\itemsep{2pt}
+\item Below it: alternating errors decay.
+\item Near it: critical slowing.
+\item Above it: alternating errors grow; the nonlinear map can settle into a two-cycle.
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{Failure of a fixed-point algorithm does \emph{not} imply failure of the physical SD saddle.}
+\end{frame}
+
+\begin{frame}{The grid Jacobian explains the failure}
+\label{sd:num:jacobian}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\linewidth]{sd_num_jacobian}
+\end{column}
+\begin{column}{0.35\textwidth}
+\scriptsize
+Section A's ladder kernel, restricted to translation-invariant,
+particle--hole-symmetric perturbations:
+\keyeq{$K=\mathcal F^{-1}G_\omega^2\mathcal F\,D,$\\
+$D=(q-1)J^2G_\tau^{q-2}\ge0.$}
+Since $G_\omega$ is imaginary, $K$ is similar to a Hermitian nonpositive operator.
+
+\textbf{Exact check, $q=2$:}
+\[
+k(\omega)=-\frac{4J^2}
+ {(\sqrt{\omega^2+4J^2}+|\omega|)^2}.
+\]
+\numbers{\scriptsize At $\beta J=10^4$:\\
+$q=2:\ k_{\min}=\sdnumKTwoLow$;\\
+$q=4:\ k_{\min}=\sdnumKLow$.}
+\end{column}
+\end{columns}
+\vspace{-2pt}
+\caveat{\footnotesize The $q=4$ conformal edge $-3\pi/4$ is approached slowly \cite[Sec.~3]{MaldacenaStanford2016}.
+The full GW Jacobian also has \emph{positive} colour channels (Section C).}
+\codepath{06\_schwinger\_dyson/code/10\_stability.py}
+\end{frame}
+
+\begin{frame}{Damping is a spectral step-size choice, not a magic constant}
+\label{sd:num:mixing}
+\footnotesize
+For a real spectrum with $k_{\max}<1$ (single/symmetric channel here):
+\keyeq{$G_{\rm new}=(1-x)G+xF[G],\quad \lambda(k)=1-x(1-k),\qquad
+0<x<\frac{2}{1-k_{\min}},\quad
+x_*=\frac{2}{2-k_{\min}-k_{\max}}.$}
+{\centering
+\includegraphics[width=0.70\linewidth]{sd_num_mixing}\par}
+\vspace{-8pt}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\footnotesize
+At $\beta J=100$, $M=1024$: $x_*=\sdnumMixOptimal$,
+rate $\sdnumMixRate$; require $x<\sdnumMixBound$.
+Dots seed both spectral-edge modes.
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize
+IR: $x<\sdnumConformalBound$, $x_*=\sdnumConformalOpt$,
+rate $\sdnumConformalRate$.
+\textbf{MS-style}: start $x=1/2$; halve on residual growth
+\cite[App.~G]{MaldacenaStanford2016}, not a line search.
+\end{column}
+\end{columns}
+\codepath{06\_schwinger\_dyson/code/10\_stability.py}
+\end{frame}
+
+\begin{frame}{Acceleration: count FFT calls as well as outer iterations}
+\label{sd:num:accelerators}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\includegraphics[width=\linewidth]{sd_num_accelerators}
+\codepath{06\_schwinger\_dyson/code/11\_accelerators.py}
+\footnotesize
+\textbf{Anderson}: combine recent residual directions
+\cite{WalkerNi2011}.\\
+\textbf{Newton--Krylov}: solve $(1-K)\delta G=F[G]-G$ approximately,
+with a line search \cite{KnollKeyes2004}.
+
+\textcolor{bad}{$\boldsymbol{\times}$}: cold Newton at $\beta J=1000$
+finds an \emph{unphysical} root despite a tiny residual.
+A conformal start avoids it in this scan.
+\end{column}
+\begin{column}{0.37\textwidth}
+\scriptsize
+SYK$_4$, free start, $\beta J=10^4$, $M=500\,000$; RMS tolerance $10^{-10}$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+method & outer / maps & s\\
+\midrule
+\sdnumBenchRows
+\bottomrule
+\end{tabular}
+\end{center}
+Two threads; timings depend on load.
+Adaptive and fixed $x=1/2$ coincide (no halving needed).
+
+\caveat{\scriptsize Local $\kappa(1-\widetilde K)\lesssim3.36$
+is a statement in a \emph{symmetrised metric}, not a global Newton convergence guarantee.}
+\end{column}
+\end{columns}
+\takeaway{An accelerator need not be faster. On this problem, well-chosen linear mixing is a strong baseline.}
+\end{frame}
+
+\begin{frame}{A better initial guess can beat a more elaborate solver}
+\label{sd:num:starts}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\includegraphics[width=\linewidth]{sd_num_starts}
+\codepath{06\_schwinger\_dyson/code/11\_accelerators.py}
+\end{column}
+\begin{column}{0.37\textwidth}
+\footnotesize
+\textbf{Conformal start, $q=4$:}
+\[
+G_{\rm init}(\tau)=\min\!\left[\frac12,\,
+\widehat b\sqrt{\frac{\pi}{\beta J\sin(\pi\tau/\beta)}}\right],
+\]
+with $\widehat b=(4\pi)^{-1/4}$ dimensionless.
+The clip is a UV safeguard; keep $-\ii\omega_n$.
+
+\textbf{Continuation:} interpolate in $u=\tau/\beta$.
+Intermediate temperatures cost extra solves.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+$\beta J=10^4$ start & Anderson steps\\
+\midrule
+\sdnumStartRows
+\bottomrule
+\end{tabular}
+\end{center}
+\end{column}
+\end{columns}
+\caveat{\footnotesize Unequal weights can change the IR exponents or eliminate the assumed conformal branch.
+Use continuation and check the physical branch, not just \texttt{converged=True}.}
+\end{frame}
+
+\begin{frame}{An error budget is three tests, not one tolerance}
+\label{sd:num:errors}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\includegraphics[width=0.94\linewidth]{sd_num_errors}
+\end{column}
+\begin{column}{0.37\textwidth}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Grid}: halve $\dd\tau$; test the expected quadratic trend.
+\item \textbf{Tail}: vary the Matsubara cut \emph{at fixed grid} (next frame).
+\item \textbf{Solver}: tighten the \emph{unmixed} residual tolerance at fixed grid and cut.
+\end{enumerate}
+Reference: finest two grids, Richardson extrapolation, improved tails.
+At tolerance $10^{-10}$, stopping error in $S/N$ is at most $\sdnumTolError$.
+\end{column}
+\end{columns}
+\vspace{-2pt}
+\begin{center}\footnotesize
+At $J\dd\tau=0.02$:
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\beta J$ & $|\delta(E/N)|/J$ & $|\delta(S/N)|$ & $|\delta G(\beta/2)|$\\
+\midrule
+\sdnumErrorRows
+\bottomrule
+\end{tabular}
+\end{center}
+\codepath{06\_schwinger\_dyson/code/12\_error\_budget.py}
+\end{frame}
+
+\begin{frame}{Low-temperature entropy magnifies a small UV-tail error}
+\label{sd:num:tails}
+\begin{columns}[T]
+\begin{column}{0.53\textwidth}
+\footnotesize
+$S=\log Z+\beta E$ subtracts two large terms.
+A small energy-like bias therefore becomes a large entropy bias.
+
+\textbf{Improve the estimator, without changing the solved saddle:}
+\keyeq{$a_{0a}=\Sigma_a(0^+)=J_a^2\,2^{1-q},$\\
+$\Sigma_a(\ii\omega)=\mathcal F[\Sigma_a-a_{0a}]
+ +2\ii a_{0a}/\omega.$}
+This removes the endpoint jump \emph{exactly}, rather than keeping only its first Euler--Maclaurin correction.
+\[
+\log(-\ii\omega G_a)
+=-\frac{2a_{0a}}{\omega^2}
++\frac{2\Sigma_a''(0^+)+2a_{0a}^2}{\omega^4}+\cdots .
+\]
+Subtract these tails; restore their infinite sums analytically.
+\end{column}
+\begin{column}{0.44\textwidth}
+\footnotesize
+\textbf{Computed $S/N$ at $\beta J=1000$:}
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$J\dd\tau$ & leading tail & improved\\
+\midrule
+\sdnumTailRows
+\bottomrule
+\end{tabular}
+\end{center}
+Two finest improved grids give
+$S/N\simeq\sdnumTailRichardson$.
+
+No reference entropy was inserted. Continuum endpoint SD moments determine the next tail:
+\keyeq{$G_a'(0^+)=m_a(E/N)/w_a,\qquad
+G_a''(0^+)=a_{0a}.$}
+\caveat{\scriptsize \texttt{improved=True} fixes a tail bias, not all errors.
+Still vary $\dd\tau$, cut, tolerance and the temperature fit window.}
+\end{column}
+\end{columns}
+\codepath{06\_schwinger\_dyson/code/12\_error\_budget.py}
+\end{frame}
+
+\begin{frame}{Reach low temperature; fit only after controlling the mesh}
+\label{sd:num:lowT}
+\label{sd:num:scaling}
+\begin{columns}[T]
+\begin{column}{0.60\textwidth}
+\includegraphics[width=\linewidth]{sd_num_low_temperature}
+\footnotesize
+$E/N=E_0/N+\tfrac12 cT^2+b_3T^3$;\\
+$S/N=S_0+cT+d_2T^2$ ($J=1$).
+
+Central fit: $\beta J=100$--$1000$.
+Bars: mesh spread. Table errors: \textbf{mesh/window envelopes}, not statistical $1\sigma$.
+\end{column}
+\begin{column}{0.37\textwidth}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & extrapolation\\
+\midrule
+$E_0/N$ & $\sdnumEzero$\\
+ & $\pm\,\sdnumEzeroError$\\
+$S_0$ & $\sdnumSzero\pm\sdnumSzeroError$\\
+$c$ from $E$ & $\sdnumHeatE\pm\sdnumHeatEError$\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+Exact $S_0=\sdnumExactSzero$ from the integral in Section C
+\cite{MaldacenaStanford2016}; $c$ agrees with the Part-1 scale $0.396$.
+
+\numbers{\scriptsize Reached $\beta J=10^4$ on a uniform grid:
+$M_{\max}=\sdnumMaxM$, process peak $\sdnumPeakGiB$\,GiB;
+entire refined scan $\sdnumLowWall$\,s here.}
+\end{column}
+\end{columns}
+\codepath{06\_schwinger\_dyson/code/13\_low\_temperature.py}
+\end{frame}
+
+\begin{frame}{Real frequency: do not confuse accurate data with stable continuation}
+\label{sd:num:real}
+{\centering
+\includegraphics[width=0.64\linewidth]{sd_num_real_frequency}\par}
+\vspace{-8pt}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Direct real-frequency SD} \cite[App.~G]{MaldacenaStanford2016}:
+$G^R=(\omega+\ii\eta-\Sigma^R)^{-1}$,
+$\rho=-\mathrm{Im}G^R/\pi$.
+At $\beta J=20$: sum-rule error $\sdnumRealSumError$;
+Euclidean error $\sdnumRealEuclideanError$.
+Solve on the real axis when the self-energy equation is known.
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize
+\textbf{Multipoint Pad\'e} \cite{VidbergSerene1977}: continue samples
+$G^R(\ii\omega_n)=-G_{\rm MS}(\ii\omega_n)$.
+64-point integrated error changes
+$\sdnumPadeClean\to\sdnumPadeNoisy$ after $10^{-8}$ relative input noise.
+Same broadening: $\eta/J=0.015$.
+\end{column}
+\end{columns}
+\caveat{\scriptsize More points need not help. Vary cutoffs, grid and broadening; check positivity,
+normalisation and the Euclidean back-transform for \emph{both} methods.}
+\codepath{06\_schwinger\_dyson/code/14\_real\_frequency.py}
+\end{frame}
+
+\begin{frame}{A practical recipe for the next model or production run}
+\label{sd:num:recipe}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+\begin{enumerate}\setlength\itemsep{5pt}
+\item \textbf{Fix conventions first}: classes $m_a$, physical weights $w_a$, and $J_a^2$ (Section C).
+\item \textbf{Validate a cheap case}: free limit, exact $q=2$, high-$T$ energy and Hamiltonian moments.
+\item \textbf{Start simply}: for symmetric $q=4$, try $x=1/2$; otherwise use the measured spectral bound. Compare \emph{map calls and wall time}.
+\item \textbf{Certify the result}: residual, physical branch, grid, tail, fit window; report errors on observables.
+\end{enumerate}
+\end{column}
+\begin{column}{0.45\textwidth}
+\footnotesize
+\textbf{What to save with a result}
+\keyeq{$(\beta,J,m_a,w_a),\ M,\dd\tau,\text{cut},\text{tol},$\\
+initial guess, residual history, map calls, wall time,\\
+$E/N,\ S/N,\ G_a(\beta/2)$ and refinement differences.}
+
+\textbf{Perlmutter}: distribute independent temperatures, ranks or error checks; preserve continuation within a scan.
+The supplied CPU template uses a \textbf{48\,h} walltime (as in Part 5's templates); it has \emph{not} been submitted.
+
+\textbf{Beyond uniform grids}: $M\propto\beta J$ and Anderson history costs $\bigO{dM}$ for depth $d$.
+DLR compresses the spectral kernel to rank
+$\bigO{\log(\beta\omega_{\max})\log(1/\epsilon)}$
+\cite{KayeEtAl2021}; mentioned here, not implemented.
+\end{column}
+\end{columns}
+\takeaway{A converged residual is not an error bar. The next section supplies the physics-specific model map.}
+\codepath{06\_schwinger\_dyson/code/slurm/sd\_low\_temperature.sbatch}
+\end{frame}

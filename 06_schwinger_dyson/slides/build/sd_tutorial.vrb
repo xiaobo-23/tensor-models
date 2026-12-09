@@ -1,0 +1,46 @@
+\frametitle{Turn the integral equation into a controlled discrete problem}
+\label{sd:num:grid}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\fontsize{6.5}{7.3}\selectfont
+\begin{verbatim}
+import numpy as np
+from sdlib import MatsubaraGrid
+beta, J, M, x = 20., 1., 4096, 0.5
+g = MatsubaraGrid(beta, M)
+w = g.wn[None, :]
+G0w = 1j / w
+def dyson(G):
+    S = 1j * g.t2w(J**2 * G**3).imag
+    return 1 / (-1j*w - S)
+z = dyson(np.full((1, M), 0.5))
+for it in range(5000):
+    G = 0.5 + g.w2t(z - G0w).real
+    fz = dyson(G)
+    residual = np.linalg.norm(fz-z)/np.sqrt(M)
+    if residual < 1e-11:
+        z = fz
+        break
+    z = (1-x)*z + x*fz
+else:
+    raise RuntimeError("not converged")
+G = 0.5 + g.w2t(z-G0w).real
+E = -J**2/4 * g.d * np.sum(G**4)
+\end{verbatim}
+\end{column}
+\begin{column}{0.43\textwidth}
+\footnotesize
+\textbf{Keep the UV physics; accelerate only the iteration.}
+\keyeq{$\tau_j=(j+\half)\beta/M,\quad
+ \omega_n=(2n+1)\pi/\beta.$}
+\begin{itemize}\setlength\itemsep{2pt}
+\item Midpoints avoid the Majorana jump.
+\item Transform $G-G_0$, then restore $G_0(\tau)=1/2$ \emph{exactly}.
+\item Two FFTs per map evaluation:
+ $\bigO{M\log M}$, not exponential in $N$.
+\item Here: one $q=4$ class; Section C supplies the class/weight dictionary.
+\end{itemize}
+\caveat{\footnotesize Stop on the \emph{unmixed RMS Matsubara residual}; a small damped step alone is not convergence.}
+\codepath{06\_schwinger\_dyson/code/sdlib.py}
+\end{column}
+\end{columns}

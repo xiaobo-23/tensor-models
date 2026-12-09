@@ -1,0 +1,388 @@
+\section{Applying Schwinger--Dyson to SYK, KT and GW}
+
+\begin{frame}{A four-step recipe: turn a Hamiltonian into SD input}\label{sd:mod:recipe}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\begin{enumerate}\setlength\itemsep{7pt}
+\item \textbf{Identify independent propagators.}\\
+Class $a$ occurs $m_a$ times at a vertex and contains fraction $w_a$ of the Majoranas.
+\item \textbf{Count one melon.}\\
+Disorder contractions (\syk) or free index sums (\kt, \gw) determine $J_a^2$.
+\item \textbf{Solve the UV-complete equations.}\\
+Use Section B's grid, mixing and error checks; keep $-\ii\omega_n$.
+\item \textbf{Read out weighted thermodynamics.}\\
+Then compare with small-$N$ ED in the \emph{same units}.
+\end{enumerate}
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize
+For one melonic interaction, $q=\sum_a m_a$:
+\keyeq{$\displaystyle
+J_a^2=\frac{J^2m_a}{q w_a},\qquad
+\Sigma_a=J_a^2G_a^{m_a-1}\!\prod_{b\ne a}G_b^{m_b}$}
+One common action requires $w_aJ_a^2/m_a=J^2/q$.
+\keyeq{$\displaystyle
+\frac{E}{\Nmaj}=-\frac{J^2}{q}\int_0^\beta
+\prod_a G_a(\tau)^{m_a}\,\dd\tau$}
+\textbf{Before a long run:} check $\Tr H_c^2/(\dim\,\Nmaj)$ and the high-$T$ energy slope, where
+$H_c=H-\Tr H/\dim$.
+\takeaway{The solver needs \texttt{mult}, \texttt{weights} and $J$ --- not the microscopic Hamiltonian matrix.}
+\parencite[eq.~(2.17)]{GrossRosenhaus2016}
+\end{column}
+\end{columns}
+\codepath{06\_schwinger\_dyson/code/sdmodels.py}
+\end{frame}
+
+\begin{frame}{The dictionary is an index-counting statement}\label{sd:mod:dictionary}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{1.7cm}L{3.1cm}L{3.6cm}L{4.0cm}@{}}
+\toprule
+model & classes and weights & effective coupling & self-energy\\
+\midrule
+\syk{}$_q$ & $m=(q)$, $w=(1)$ & variance $(q-1)!J^2/N^{q-1}$ & $\Sigma=J^2G^{q-1}$\\[1pt]
+\kt & $m=(4)$, $w=(1)$ & $J^2=g^2V$, $V=N_1N_2N_3$ & $\Sigma=J^2G^3$\\[1pt]
+\gw, equal & $m_A=1$, $w_A=\tfrac14$ & $J^2=g^2N^3$ & $\Sigma_A=J^2\prod_{B\ne A}G_B$\\[1pt]
+\gw, unequal & $m_A=1$, $w_A=N_A/\Nmaj$ & $J^2=4g^2P/\Nmaj$ & $\Sigma_A=\dfrac{J^2}{4w_A}\prod_{B\ne A}G_B$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\centering
+$N_A=\prod_{e\ni A}n_e,\qquad
+\Nmaj=\sum_A N_A,\qquad P=\prod_{\text{six edges }e}n_e .$\par}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\keyeq{\footnotesize \kt: external $\psi^{abc}$ leaves $a',b',c'$ free\\
+$g^2\sum_{a'b'c'}1=g^2N_1N_2N_3$.}
+\end{column}
+\begin{column}{0.49\textwidth}
+\keyeq{\footnotesize \gw: external colour $0$ fixes $n_{01},n_{02},n_{03}$\\
+$J_0^2=g^2n_{12}n_{13}n_{23}=g^2P/N_0$.}
+\end{column}
+\end{columns}
+\caveat{Tensor closure: all ranks $\to\infty$ at fixed positive ratios. A finite index rank or singular anisotropic scaling is a different limit.}
+{\tiny \parencite[eq.~(3.10)]{KlebanovTarnopolsky2016}\;\parencite{Witten2016}\quad
+Unequal \gw\ has flavoured-\syk\ equations \parencite[eq.~(2.17)]{GrossRosenhaus2016}.}
+\codepath{06\_schwinger\_dyson/code/20\_coupling\_dictionary.py}
+\end{frame}
+
+\begin{frame}{Check the normalization with an exact second moment}\label{sd:mod:moments}
+\begin{columns}[T]
+\begin{column}{0.44\textwidth}
+\includegraphics[width=\linewidth]{sd_mod_moments}
+\codepath{06\_schwinger\_dyson/code/20\_coupling\_dictionary.py}
+\end{column}
+\begin{column}{0.54\textwidth}
+\footnotesize
+Distinct quartic Majorana monomials have squared norm $1/16$ in the normalized trace.
+\keyeq{$\displaystyle
+\frac{\Tr H_c^2}{\dim\,\Nmaj}=
+\begin{cases}
+\dfrac{J^2}{64}\!\left[1-\dfrac{N_1+N_2+N_3-2}{N_1N_2N_3}\right],&\kt,\\[6pt]
+\dfrac{g^2P}{16\Nmaj}=\dfrac{J^2}{64},&\gw .
+\end{cases}$}
+\kt: $V(V-N_1-N_2-N_3+2)/4$ distinct quartics of coefficient magnitude $g$; \gw: $P$ quartics.
+\numbers{At $J=1$: \kt\ $N=2$: $0.0078125$; $N=3$: $0.0115741$ ($20/27$ of SD). \gw: $0.015625$ at \emph{every} rank.}
+Raw \kt\ is not centered:
+$\Tr H/\dim=gV(N_1-N_2+N_3)/16$; add its square if using $\Tr H^2$.
+\end{column}
+\end{columns}
+\takeaway{A matching moment verifies the coupling convention, not the accuracy of the entire finite-$N$ SD approximation.}
+\end{frame}
+
+\begin{frame}{One solver, four members of the SYK family}\label{sd:mod:sykq}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\includegraphics[width=\linewidth]{sd_mod_syk_family}
+\codepath{06\_schwinger\_dyson/code/21\_syk\_family.py}
+\footnotesize
+Only \texttt{mult=(q,)} changes. Here \textbf{$J=1$ is fixed}, not
+$\mathcal J=J\sqrt{q/2^{q-1}}$ (large-$q$ limit: Part 1).
+\smallskip
+
+$S_0\equiv\lim_{T\to0}S/\Nmaj$ is the entropy per Majorana.
+\end{column}
+\begin{column}{0.49\textwidth}
+\footnotesize
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$q$ & $\Delta$ & $E_0/(\Nmaj J)$ & $S_0$ & exact\\
+\midrule
+2 & $1/2$ & $-0.212207$ & 0.0000 & 0.0000\\
+4 & $1/4$ & $-0.040630$ & 0.2324 & 0.2324\\
+6 & $1/6$ & $-0.011363$ & 0.2908 & 0.2908\\
+8 & $1/8$ & $-0.003742$ & 0.3136 & 0.3136\\
+\bottomrule
+\end{tabular}
+\keyeq{$\displaystyle
+S_0(q)=\int_{1/q}^{1/2}
+\pi\Bigl(\frac12-z\Bigr)\tan(\pi z)\,\dd z$}
+\parencite[eq.~(2.33)]{MaldacenaStanford2016}
+
+Fits: $\beta J=100\ldots1000$, three grids
+$J\dd\tau=0.01,0.005,0.0025$; improved tails and $\dd\tau^2$ extrapolation, with mesh/window/cutoff checks.
+\numbers{Independent entropy fits differ from the exact values by $<2\times10^{-6}$. The $q=2$ energy agrees with $-2J/(3\pi)$ to $10^{-8}J$ per Majorana.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{KT: translate units before comparing SD with ED}\label{sd:mod:kt}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\small
+One tensor field means one propagator, even for unequal ranks:
+\keyeq{$\displaystyle
+J=g\sqrt V,\qquad \beta J=\sqrt V\,(\beta g),\qquad
+\frac{E}{VJ}=\frac{E/g}{V^{3/2}}$}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ranks & $V$ & $g$ at $J=1$ & $E_0$ (ED)\\
+\midrule
+$(2,2,2)$ & 8 & 0.353553 & $-0.707107$\\
+$(3,3,3)$ & 27 & 0.192450 & $-1.540352$\\
+$(2,3,4)$ & 24 & 0.204124 & $-1.939179$\\
+\bottomrule
+\end{tabular}
+\codepath{06\_schwinger\_dyson/code/22\_kt\_units.py}
+\smallskip
+The large-rank equation is still $\Sigma=J^2G^3$; unequal ranks alone do not introduce new classes.
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Revisit Part 2, not a new large-$N$ claim.}
+\numbers{\kt\ $N=3$:\quad $E_0/\Nmaj=-0.05705$.\\
+Large-$N$ SD:\quad $E_0/\Nmaj=-0.04063$.}
+Moment matching sets
+\[
+J_{\rm mom}=J\sqrt{20/27},\qquad
+\frac{E_0}{\Nmaj J_{\rm mom}}=-0.06629.
+\]
+It fixes the high-$T$ width; it does \emph{not} fix finite-size low-energy physics.
+
+SD captures the leading saddle; ED retains gaps, degeneracies and symmetry sectors (Part 2).
+Three small tensor ranks do not determine the large-rank limit.
+\end{column}
+\end{columns}
+\takeaway{``Same SD as SYK'' means the same leading saddle in the correct units, not identical finite-size spectra.}
+\end{frame}
+
+\begin{frame}{GW: the colour matrix separates two convergence channels}\label{sd:mod:channels}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+\small
+At equal ranks, $G_A=G$ solves the \syk{}$_4$ equation. Linearize:
+\keyeq{$\displaystyle
+\delta\Sigma_A=J^2G^2\sum_{B\ne A}\delta G_B,\qquad
+K_{AB}=\frac{1-\delta_{AB}}{3}\,K . $}
+\footnotesize
+Here $K$ is the single-class Jacobian from Sections A--B.\par\smallskip
+\begin{tabular}{@{}lll@{}}
+\toprule
+colour perturbation & Jacobian & mixed eigenvalue\\
+\midrule
+all colours equal & $K$ & $1-x(1-k)$\\[3pt]
+$\sum_A\delta G_A=0$ & $-K/3$ & $1-x(1+k/3)$\\
+\bottomrule
+\end{tabular}\par\smallskip
+The traceless colour sector has multiplicity three.
+Since $k\le0$, it has \emph{positive} iteration eigenvalues and can decay more slowly.
+\end{column}
+\begin{column}{0.43\textwidth}
+\footnotesize
+\numbers{At $\beta J=20$: $k_{\min}=-1.372517$; the slowest traceless eigenvalue is $-k_{\min}/3=0.457506$.}
+\textbf{Operator channels are related, not identical to iteration modes.}\\
+Colour-traceless bilinears solve $k_c(h)=-3$, not $k_c(h)=1$; there is no extra $h=2$ mode.
+\caveat{$h=1$ is a formal root, but its equal-flavour OPE coefficient vanishes. Do not call it an additional physical soft operator.}
+\parencite[eqs.~(3.26)--(3.28), (3.46)]{GrossRosenhaus2016}
+\end{column}
+\end{columns}
+\codepath{06\_schwinger\_dyson/code/23\_gw\_channels.py}
+\end{frame}
+
+\begin{frame}{Reproducing Part 3: predict the colour-asymmetry decay}\label{sd:mod:flow}
+\begin{columns}[T]
+\begin{column}{0.59\textwidth}
+\includegraphics[width=\linewidth]{sd_mod_gw_channels}
+\codepath{06\_schwinger\_dyson/code/23\_gw\_channels.py}
+\footnotesize
+The predicted line is normalized at iteration 80; the slope, not its amplitude, is the Jacobian prediction.
+\end{column}
+\begin{column}{0.38\textwidth}
+\footnotesize
+$\beta J=20$, $M=4096$, $x=0.3$. Part-3 start:
+\[
+\begin{gathered}
+G_A=\frac{\cosh[\kappa_A(\beta/2-\tau)]}{2\cosh(\kappa_A\beta/2)},\\
+\kappa_A=(0,0.3,1,3).
+\end{gathered}
+\]
+\[
+\lambda_\perp^{\rm predicted}=0.8372517 .
+\]
+\numbers{\footnotesize Measured ratio: $0.8372534$ (iterations 70--125).\\
+After 160 iterations: $\max_{\tau,A}|G_A-\bar G|=1.30\times10^{-13}$.\\
+$E/\Nmaj=-0.04018416$.}
+\smallskip
+\textbf{Numerical contraction per iteration, not physical real-time relaxation.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Unequal GW ranks: count colours, not just vertices}\label{sd:mod:unequal}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\footnotesize
+Choose edge ranks proportional to
+\[
+(n_{01},n_{02},n_{03},n_{12},n_{13},n_{23})
+=L(5,5,5,6,6,6).
+\]
+\footnotesize
+Take $L\to\infty$ at fixed ratios; this is \emph{not} ED at $665$ Majoranas.
+\keyeq{$\displaystyle\begin{gathered}
+(N_0,N_1,N_2,N_3)=L^3(125,180,180,180),\\
+w=(25,36,36,36)/133 .
+\end{gathered}$}
+\[
+\Sigma_A=\frac{J^2}{4w_A}\prod_{B\ne A}G_B .
+\]
+The smaller colour $0$ has the larger self-energy coefficient; its correlator falls faster.
+
+Equivalent reduced classes:
+$m=(1,3)$, $w=(25,108)/133$.
+The code checks full/reduced solutions agree.
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering
+\includegraphics[width=0.82\linewidth]{sd_mod_gw_unequal}
+\codepath{06\_schwinger\_dyson/code/24\_gw\_unequal.py}
+\raggedright
+\footnotesize
+$\beta J=2000$. Solid: full SD, with $G_A(0^+)=1/2$.
+Dashed: IR powers with fitted amplitudes, \emph{not} UV-valid functions.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Predict the IR dimensions, then measure the log-slopes}\label{sd:mod:dimensions}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\includegraphics[width=\linewidth]{sd_mod_gw_dimensions}
+\codepath{06\_schwinger\_dyson/code/24\_gw\_unequal.py}
+\footnotesize
+Fit $G_A\propto d_\beta^{-2\Delta_A^{\rm eff}}$, where
+$d_\beta=(\beta/\pi)\sin(\pi\tau/\beta)$, on $0.12\le\tau/\beta\le0.35$.
+The curved thermal chord removes the trivial finite-$T$ geometry.
+\end{column}
+\begin{column}{0.40\textwidth}
+\footnotesize
+Gross--Rosenhaus \parencite[eqs.~(2.20), (2.22)]{GrossRosenhaus2016}:
+\keyeq{$\displaystyle
+\sum_A\Delta_A=1,\quad w_A f(\Delta_A)=C$\\[2pt]
+$f(\Delta)=(\tfrac12-\Delta)\tan(\pi\Delta)$.}
+For $w=(25,36,36,36)/133$:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+colour & IR & SD ($\beta J=2000$)\\
+\midrule
+0 & 0.411184 & 0.410738\\
+1,2,3 & 0.196272 & 0.196069\\
+\bottomrule
+\end{tabular}
+\end{center}
+\numbers{Halving $J\dd\tau$: $0.02\to0.01$, slope change $<5\times10^{-9}$. Finite temperature dominates the error.}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{At fixed effective J, rank asymmetry changes thermodynamics}\label{sd:mod:thermo}
+\footnotesize
+Family $n_e=L(1,1,1,r,r,r)$, $L\to\infty$:\quad
+$w=(1,r^2,r^2,r^2)/(1+3r^2)$,\quad $J=1$ throughout.
+\smallskip
+\begin{columns}[T]
+\begin{column}{0.64\textwidth}
+\includegraphics[width=\linewidth]{sd_mod_gw_thermo}
+\codepath{06\_schwinger\_dyson/code/24\_gw\_unequal.py}
+\end{column}
+\begin{column}{0.33\textwidth}
+\footnotesize
+\numbers{At $r=1.2$, $\beta J=20$:\\
+$E/\Nmaj=-0.03955945$,\\ $S/\Nmaj=0.253935$.}
+Two meshes, $J\dd\tau=0.01,0.005$; improved tails and $\dd\tau^2$ extrapolation.
+\smallskip
+
+All ranks have the same leading high-$T$ slope,
+$E/\Nmaj=-\beta J^2/64+\cdots$.
+Low-$T$ differences come from the unequal $G_A$, not a changed overall energy scale.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Pitfalls when applying SD to a new tensor model}\label{sd:mod:pitfalls}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\small
+\textbf{Wrong inputs can produce a very small residual.}
+\footnotesize
+\begin{itemize}\setlength\itemsep{4pt}
+\item $m_a$ counts fields in one interaction; $w_a$ counts degrees of freedom. They are \emph{different inputs}.
+\item Weight each class in $\log Z$; use its own tail
+$\Sigma_a(0^+)=J_a^2/8$ for $q=4$.
+\item A symmetric start cannot test colour-breaking perturbations. Inspect the channel Jacobian or perturb the start.
+\item Check $0<G_A(\tau)\le1/2$ and $\omega_n\Im G_A(\ii\omega_n)>0$; a small residual alone does not select the physical root.
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\small
+\textbf{A conformal fit is a hypothesis, not a solver output.}
+\caveat{\footnotesize Ranks $\propto(1,1,1,2,2,2)$ give $w=(1,4,4,4)/13$. The reduced $(m_0,m_B)=(1,3)$ model has $w_0=1/13<1/10$: no interior fully interacting power-law solution.}
+\footnotesize
+Gross--Rosenhaus, footnote 4 after (2.22) \parencite{GrossRosenhaus2016}.
+The UV-complete equations still converge at finite $\beta$; do not assign fictitious $\Delta_A$.
+
+\smallskip
+For the successful example, low-$T$ continuation and grid checks separate IR approach from numerical error.
+\end{column}
+\end{columns}
+\takeaway{Check normalization, physical class weights, the large-rank regime, numerical error \emph{and} whether the assumed IR branch exists.}
+\end{frame}
+
+\begin{frame}{Part 6 summary: derive, solve, then apply}\label{sd:mod:summary}
+\begin{columns}[T]
+\begin{column}{0.31\textwidth}
+\small
+\textbf{\textcolor{cCONN}{A.\ Why SD closes}}
+\begin{itemize}\setlength\itemsep{3pt}
+\item Exact SD is a hierarchy; large-$N$ melonic closure makes it computable.
+\item One stationary functional enforces thermodynamic consistency.
+\item The ladder kernel also linearizes the iteration.
+\end{itemize}
+\end{column}
+\begin{column}{0.33\textwidth}
+\small
+\textbf{\textcolor{cNUM}{B.\ How to trust a solution}}
+\begin{itemize}\setlength\itemsep{3pt}
+\item FFTs and free-part subtraction make SD inexpensive.
+\item Check the physical branch; mixing stability is only local.
+\item A residual is \emph{not} an error bar: vary grid, tails and fit window.
+\end{itemize}
+\end{column}
+\begin{column}{0.32\textwidth}
+\small
+\textbf{\textcolor{cGW}{C.\ What changes with the model}}
+\begin{itemize}\setlength\itemsep{3pt}
+\item Count loops for $J_a^2$ and Majoranas for $w_a$.
+\item \kt\ and symmetric \gw\ share \syk's saddle, not its finite-$N$ spectrum.
+\item Unequal ranks change IR dimensions and thermodynamics.
+\end{itemize}
+\end{column}
+\end{columns}
+\smallskip
+\keyeq{\small Hamiltonian $\longrightarrow$ checked coupling dictionary
+$\longrightarrow$ UV-complete SD $\longrightarrow$ controlled observables}
+\takeaway{Report conventions, the physical branch, numerical errors and the order of limits. Iterations are not physical time.}
+\end{frame}
