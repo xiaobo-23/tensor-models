@@ -1,0 +1,667 @@
+% Schwinger-Dyson equations for the SYK, Gurau-Witten and Klebanov-Tarnopolsky models: tutorial slides.
+% Frame 1 stands alone; frames 2-11 expand its four steps.  Sized for aspectratio=169, 10pt.
+% Compile from this folder:  pdflatex sd_tutorial.tex      (figures are read from ../figures)
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,array}
+\usepackage{listings}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+% ============================================================
+% Colours (same theme as the earlier slides)
+\definecolor{bgblue}{RGB}{240,245,255}
+\definecolor{darkblue}{RGB}{30,60,120}
+\definecolor{accentblue}{RGB}{50,120,200}
+\definecolor{accentred}{RGB}{190,50,50}
+\definecolor{accentgreen}{RGB}{40,140,70}
+\definecolor{accentorange}{RGB}{210,130,30}
+% Heading colours of your own deck: defined here only if they do not exist yet,
+% so that the frames can be pasted into it unchanged.
+\providecolor{royalblue}{RGB}{37,99,180}
+\providecolor{burntorange}{RGB}{196,98,16}
+\providecolor{darkgreen}{RGB}{30,120,60}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamercolor{frametitle}{fg=darkblue}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamercolor{normal text}{fg=black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamertemplate{itemize items}{\color{darkblue}\raisebox{0.2ex}{\tiny$\bullet$}}
+\setlength{\leftmargini}{1.0em}
+
+\newcommand{\head}[1]{{\footnotesize\textcolor{royalblue}{\textbf{#1}}}}
+\newcommand{\headB}[1]{{\footnotesize\textcolor{burntorange}{\textbf{#1}}}}
+\newcommand{\headC}[1]{{\footnotesize\textcolor{darkgreen}{\textbf{#1}}}}
+\newcommand{\figdir}{../figures}
+\newenvironment{tightitemize}{\begin{itemize}\setlength\itemsep{0.6pt}\setlength\parskip{0pt}}{\end{itemize}}
+
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,
+        commentstyle=\color{gray},keywordstyle=\color{darkblue},showstringspaces=false,
+        xleftmargin=0pt,aboveskip=2pt,belowskip=2pt}
+
+% ---------- diagrams ----------
+% melon self-energy, plain lines
+\newcommand{\melon}[1][1]{%
+\begin{tikzpicture}[scale=#1,line cap=round,baseline=-0.6ex]
+  \draw[line width=0.8pt] (-1.1,0) -- (1.1,0);
+  \draw[line width=0.8pt] (-0.68,0) arc[start angle=180,end angle=0,x radius=0.68,y radius=0.4];
+  \draw[line width=0.8pt] (-0.68,0) arc[start angle=180,end angle=360,x radius=0.68,y radius=0.4];
+  \fill (-0.68,0) circle (1.4pt) (0.68,0) circle (1.4pt);
+\end{tikzpicture}}
+
+% melon with the disorder contraction of SYK
+\newcommand{\sykmelon}{%
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,line cap=round]
+  \def\a{1.2}\def\b{0.72}
+  \draw[line width=0.8pt] (-2.0,0) -- (2.0,0);
+  \draw[line width=0.8pt] (-\a,0) arc[start angle=180,end angle=0,x radius=\a,y radius=\b];
+  \draw[line width=0.8pt] (-\a,0) arc[start angle=180,end angle=360,x radius=\a,y radius=\b];
+  \draw[densely dashed,accentorange,line width=0.9pt] (-\a,0) .. controls (-\a,1.6) and (\a,1.6) .. (\a,0);
+  \fill (-\a,0) circle (1.8pt) (\a,0) circle (1.8pt);
+  \node at (0,1.42) {\scriptsize $\overline{J_{ijkl}\,J_{ijkl}} = 3!\,J^2/N^3$};
+  \node[below] at (-1.7,0) {\scriptsize $i$};
+  \node[below] at (1.7,0) {\scriptsize $i$};
+  \node[fill=white,inner sep=1pt] at (0,\b) {\scriptsize $j$};
+  \node[fill=white,inner sep=1pt] at (0,0) {\scriptsize $k$};
+  \node[fill=white,inner sep=1pt] at (0,-\b) {\scriptsize $l$};
+\end{tikzpicture}}
+
+% the same melon in a tensor model: every propagator carries three index strands
+\newcommand{\strandedmelon}{%
+\begin{tikzpicture}[x=0.95cm,y=0.95cm,line cap=round,line join=round]
+  \def\a{1.2}\def\b{0.72}\def\d{0.11}
+  \fill[black!9] (-\a,0) circle (0.34);
+  \fill[black!9] (\a,0) circle (0.34);
+  % three closed index loops
+  \draw[accentgreen,line width=1.2pt] (0,0) ellipse [x radius=\a+\d,y radius=\b+\d];
+  \draw[accentblue,line width=1.2pt,rounded corners=1.2pt] (-\a+\d,\d) arc[start angle=180,end angle=0,x radius=\a-\d,y radius=\b-2*\d] -- cycle;
+  \draw[accentred,line width=1.2pt,rounded corners=1.2pt] (-\a+\d,-\d) arc[start angle=180,end angle=360,x radius=\a-\d,y radius=\b-2*\d] -- cycle;
+  % the three strands of the external line run through one propagator each
+  \draw[accentred,line width=0.6pt] (-2.0,\d) -- (-\a,\d) arc[start angle=180,end angle=0,x radius=\a,y radius=\b-\d] -- (2.0,\d);
+  \draw[accentgreen,line width=0.6pt] (-2.0,0) -- (2.0,0);
+  \draw[accentblue,line width=0.6pt] (-2.0,-\d) -- (-\a,-\d) arc[start angle=180,end angle=360,x radius=\a,y radius=\b-\d] -- (2.0,-\d);
+  \node at (0,0.36) {\scriptsize $c_2$};
+  \node at (0,-0.36) {\scriptsize $a_2$};
+  \node at (0,\b+\d+0.2) {\scriptsize $b_2$};
+  \node at (-1.72,0.4) {\scriptsize $a_1b_1c_1$};
+  \node at (-\a,-0.56) {\scriptsize $g$};
+  \node at (\a,-0.56) {\scriptsize $g$};
+  % keep the same height as the SYK diagram
+  \path (0,1.55) (0,-0.85);
+\end{tikzpicture}}
+
+\begin{document}
+
+% ============================================================
+% FRAME 1 -- the one-slide tutorial (stands alone)
+% ============================================================
+\begin{frame}{Schwinger--Dyson equations: SYK, Gurau--Witten, Klebanov--Tarnopolsky}
+\vspace{-2.2mm}
+% ---------------- band 1: the models
+\head{1.\ Three models with the same large-$N$ limit}\hfill
+{\scriptsize Majorana fermions, $\{\chi_i,\chi_j\}=\delta_{ij}$}
+
+\vspace{0.4mm}
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.30\textwidth}
+{\scriptsize\raggedright
+\textbf{SYK}:\ \ $N$ Majoranas $\chi_i$\\
+$H=\sum_{i<j<k<l}J_{ijkl}\,\chi_i\chi_j\chi_k\chi_l$\\
+random couplings, $\overline{J_{ijkl}^2}=3!\,J^2/N^3$\par}
+\end{column}
+\begin{column}{0.33\textwidth}
+{\scriptsize\raggedright
+\textbf{Gurau--Witten (GW)}:\ \ $4n^3$ Majoranas\\
+$H=g\,\psi_0\psi_1\psi_2\psi_3$,\ \ $J=g\,n^{3/2}$\\
+four colours of rank-3 tensors, no disorder\par}
+\end{column}
+\begin{column}{0.34\textwidth}
+{\scriptsize\raggedright
+\textbf{Klebanov--Tarnopolsky (KT)}:\ \ $N^3$ Majoranas\\
+$H=\tfrac g4\,\psi^{a_1b_1c_1}\psi^{a_1b_2c_2}\psi^{a_2b_1c_2}\psi^{a_2b_2c_1}$\\
+one rank-3 tensor, no disorder,\ \ $J=g\,N^{3/2}$\par}
+\end{column}
+\end{columns}
+
+\vspace{1.7mm}
+% ---------------- band 2: the equations
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+\head{2.\ At leading order: one pair of equations}
+
+\vspace{0.7mm}
+\fcolorbox{darkblue}{bgblue}{\parbox{0.93\linewidth}{\footnotesize
+\begin{tabular}{@{}r@{\ }l@{\quad\ }l@{}}
+$G(i\omega_n)^{-1}$ & $=-i\omega_n-\Sigma(i\omega_n)$ & {\scriptsize Dyson equation, exact}\\[1.5pt]
+$\Sigma(\tau)$ & $=J^2\,G(\tau)^{3}$ & {\scriptsize melons, $N\to\infty$}
+\end{tabular}}}
+
+\vspace{0.8mm}
+{\scriptsize $G(\tau)=\tfrac1N\sum_i\langle T\chi_i(\tau)\chi_i(0)\rangle$,\ \ $G(0^+)=\tfrac12$,\ \ fermionic $\omega_n$}
+\end{column}
+\begin{column}{0.50\textwidth}
+{\scriptsize\raggedright
+\vspace{0.3mm}
+The self-energy reduces to one diagram, the \emph{melon}, with the full propagator on its lines:\par
+\vspace{0.5mm}
+\centerline{$\Sigma\;=\;$\melon[0.6]$\;=\;J^2\,G^3$}
+\vspace{0.5mm}
+Melons are selected by the disorder average in SYK and by the counting of index loops in GW and KT.\par}
+\end{column}
+\end{columns}
+
+\vspace{1.5mm}
+% ---------------- band 3: the algorithm
+\head{3.\ Solve by damped iteration}\hfill
+{\scriptsize one equation is local in $\tau$, the other in $\omega_n$; 30--50 iterations at any temperature}
+
+\vspace{0.8mm}
+\centerline{%
+\begin{tikzpicture}[
+   box/.style={rounded corners=2.5pt,draw=darkblue,fill=bgblue,line width=0.5pt,minimum height=5.8mm,
+               align=center,font=\scriptsize,inner sep=1.5pt},
+   arr/.style={-{Stealth[length=3.6pt,width=3pt]},line width=0.6pt,darkblue},
+   lab/.style={font=\scriptsize,inner sep=1.5pt}]
+  \node[box,minimum width=20mm] (A) at (0,0) {$G(\tau_j)$};
+  \node[box,minimum width=31mm] (B) at (3.45,0) {$\Sigma(\tau_j)=J^2\,G(\tau_j)^3$};
+  \node[box,minimum width=20mm] (C) at (6.9,0) {$\Sigma(i\omega_n)$};
+  \node[box,minimum width=41mm] (D) at (11.0,0) {$G'(i\omega_n)=[-i\omega_n-\Sigma(i\omega_n)]^{-1}$};
+  \draw[arr] (A) -- node[lab,above] {closure} (B);
+  \draw[arr] (B) -- node[lab,above] {FFT} (C);
+  \draw[arr] (C) -- node[lab,above] {Dyson} (D);
+  \draw[arr] (D.south) -- ++(0,-0.36) -| (A.south);
+  \node[lab,fill=white,inner sep=2.5pt] at (5.5,-0.65)
+     {mix $G\leftarrow(1-x)\,G+x\,G'$ with $x=\tfrac12$, then FFT$^{-1}$, and repeat until $G$ stops changing};
+\end{tikzpicture}}
+
+\vspace{-0.4mm}
+% ---------------- band 4: the results
+\head{4.\ What comes out}
+
+\vspace{-0.6mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.325\textwidth}
+\includegraphics[width=46mm]{\figdir/fig_gtau_small.pdf}
+\end{column}
+\begin{column}{0.215\textwidth}
+{\scriptsize\raggedright
+\textbf{Infrared}, $1\ll J\tau\ll\beta J$\\
+$G\simeq b\,(J\tau)^{-1/2}$, $b=(4\pi)^{-1/4}$\\
+scaling dimension $\Delta=\tfrac14$\\
+dashed: conformal solution\par}
+\end{column}
+\begin{column}{0.20\textwidth}
+{\scriptsize\raggedright
+\textbf{Per Majorana}\\
+$S(T\to0)=0.2324$\\
+$E_0=-0.0406\,J$\\
+$C=0.396\,T/J$\\
+$\rho(\omega)\simeq0.30/\sqrt{J|\omega|}$,\\ for $T\ll|\omega|\ll J$\par}
+\end{column}
+\begin{column}{0.235\textwidth}
+{\scriptsize\raggedright
+\textbf{GW and KT}\\
+Same equation (GW: one $G_c$ per colour, solved by $G_c=G$).\\
+Corrections: set by the tensor size $n$, $N$; in SYK, powers of $1/N$\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 2 -- the three models
+% ============================================================
+\begin{frame}{Three models, one structure}
+\vspace{-2mm}
+{\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.275\textwidth}>{\raggedright\arraybackslash}p{0.285\textwidth}@{}}
+\toprule
+ & \head{SYK} & \head{Gurau--Witten (GW)} & \head{Klebanov--Tarnopolsky (KT)}\\
+\midrule
+Majoranas & $\chi_i$,\ \ $i=1,\dots,N$ & four colours $\psi_c$ of rank-3 tensors:\ \ $N_{\rm M}=4n^3$ & one rank-3 tensor $\psi^{abc}$:\ \ $N_{\rm M}=N^3$\\
+Hamiltonian & $\sum\limits_{i<j<k<l}\!\!J_{ijkl}\,\chi_i\chi_j\chi_k\chi_l$ &
+   $g\,\psi_0\psi_1\psi_2\psi_3$,\ \ every pair of colours shares one summed index &
+   $\tfrac g4\,\psi^{a_1b_1c_1}\psi^{a_1b_2c_2}\psi^{a_2b_1c_2}\psi^{a_2b_2c_1}$\\
+Disorder & Gaussian, $\overline{J_{ijkl}^2}=3!\,J^2/N^3$ & none & none\\
+Symmetry & $O(N)$ after averaging & $O(n)^6$ & $O(N)^3$\\
+Held fixed & $J$ & $J=g\,n^{3/2}$ & $J=g\,N^{3/2}$\\
+Unknowns & $G(\tau)$ & $G_0(\tau),\dots,G_3(\tau)$ & $G(\tau)$\\
+Closure & $\Sigma=J^2G^3$ & $\Sigma_c=J^2\prod_{c'\neq c}G_{c'}$ & $\Sigma=J^2G^3$\\
+Why melons & the disorder average & index-loop counting & index-loop counting\\
+Corrections & powers of $1/N$ & controlled by the tensor size $n$ & controlled by the tensor size $N$\\[1pt]
+\bottomrule
+\end{tabular}}
+
+\vspace{1.5mm}
+{\scriptsize
+\begin{tightitemize}
+\item Conventions (Maldacena--Stanford): $\{\chi_i,\chi_j\}=\delta_{ij}$,\ \
+$G(\tau)=\tfrac1N\sum_i\langle T\chi_i(\tau)\chi_i(0)\rangle$,\ \ $G(0^+)=\tfrac12$,\ \ $G(\tau)=G(\beta-\tau)$.
+This $G$ is minus the usual condensed-matter Green's function.
+\item With these normalisations $\mathrm{Tr}\,H^2/(\dim\cdot N_{\rm M})\to J^2/64$ in all three models: $J$ means the same thing everywhere.
+\item GW in full: $H=g\sum\psi_0^{a_{01}a_{02}a_{03}}\,\psi_1^{a_{01}a_{12}a_{13}}\,\psi_2^{a_{02}a_{12}a_{23}}\,\psi_3^{a_{03}a_{13}a_{23}}$,
+each index running from 1 to $n$.
+\end{tightitemize}}
+\end{frame}
+
+% ============================================================
+% FRAME 3 -- where the equations come from
+% ============================================================
+\begin{frame}{Where the two equations come from}
+\vspace{-2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.36\textwidth}
+\head{Dyson equation: exact at any $N$}
+
+{\scriptsize\raggedright
+$\Sigma$ is the sum of one-particle-irreducible insertions:\par
+\vspace{0.8mm}
+\centerline{$G=G_0+G_0\,\Sigma\,G\ \ \Leftrightarrow\ \ G^{-1}=G_0^{-1}-\Sigma$}
+\vspace{0.8mm}
+with $G_0(i\omega_n)^{-1}=-i\omega_n$, i.e.\ $G_0(\tau)=\tfrac12$ for free Majoranas.
+The physics is in the functional $\Sigma[G]$.\par}
+
+\vspace{2.2mm}
+\headB{Closure: which diagrams survive}
+
+{\scriptsize\raggedright
+At large $N$ only melons remain, and melons nested inside melons. Putting the full $G$ on the three
+internal lines sums them all:\par
+\vspace{0.8mm}
+\centerline{$\Sigma(\tau)=J^2\,G(\tau)^{q-1},\qquad q=4$}\par}
+
+\vspace{2.2mm}
+\headC{The same thing as a saddle point}
+
+{\scriptsize\raggedright
+\vspace{0.5mm}
+\centerline{$-\beta F=\log\mathrm{Pf}(\partial_\tau-\Sigma)
+-\tfrac12\!\int\!\!\!\int\!\big[\Sigma G-\tfrac{J^2}{q}G^{q}\big]$}
+\vspace{0.8mm}
+Varying $\Sigma$ gives the Dyson equation, varying $G$ gives the closure. On shell, $F$ is the free energy
+per Majorana.\par}
+\end{column}
+
+\begin{column}{0.615\textwidth}
+\begin{columns}[T,totalwidth=\linewidth]
+\begin{column}{0.48\linewidth}
+\centering
+\sykmelon
+
+\vspace{-0.5mm}
+{\footnotesize\textbf{SYK}}
+
+\vspace{1mm}
+{\scriptsize\raggedright
+The average over $J_{ijkl}$ ties the two vertices together and costs $3!\,J^2/N^3$.
+The free sum over $j<k<l$ returns $N^3/3!$.\par
+\vspace{1mm}
+Product: $J^2$, of order one.\par
+\vspace{1mm}
+Any other way of joining vertices leaves fewer free sums and is down by powers of $1/N$.\par}
+\end{column}
+\begin{column}{0.5\linewidth}
+\centering
+\strandedmelon
+
+\vspace{-0.5mm}
+{\footnotesize\textbf{GW and KT}}
+
+\vspace{1mm}
+{\scriptsize\raggedright
+A propagator carries three index strands, and each vertex costs $g=J/N^{3/2}$.
+The melon closes three index loops ($a_2$, $b_2$, $c_2$), each worth $N$.\par
+\vspace{1mm}
+Product: $g^2N^3=J^2$, of order one.\par
+\vspace{1mm}
+Any other insertion closes fewer loops per vertex and is suppressed. In GW the strands are labelled
+by pairs of colours and $N$ is replaced by $n$.\par}
+\end{column}
+\end{columns}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 4 -- the algorithm
+% ============================================================
+\begin{frame}[fragile]{Solving the equations: the algorithm as coded}
+\vspace{-2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.455\textwidth}
+\head{Grid and transforms}
+{\scriptsize
+\begin{tightitemize}
+\item Midpoint grid $\tau_j=(j+\tfrac12)\,\Delta\tau$,\ \ $j=0,\dots,M-1$,\ \ $\Delta\tau=\beta/M$
+\item The $M$ fermionic frequencies $\omega_n=(2n+1)\pi/\beta$,\ \ $n=-\tfrac M2,\dots,\tfrac M2-1$
+\item $F(i\omega_n)=\Delta\tau\sum_j e^{i\omega_n\tau_j}f(\tau_j)$ and its exact inverse, both by FFT
+\end{tightitemize}}
+
+\vspace{1.5mm}
+\head{One change to the Dyson equation}
+{\scriptsize
+\begin{tightitemize}
+\item Use the lattice frequency $\tilde\omega_n=\dfrac{2}{\Delta\tau}\sin\dfrac{\omega_n\Delta\tau}{2}$ in place of $\omega_n$
+\item Then $G_0(\tau)=\tfrac12$ transforms exactly to $i/\tilde\omega_n$: the jump of $G$ at $\tau=0$ costs
+nothing, and the error is $O(\Delta\tau^2)$
+\item The discrete equations extremise a discrete action, so $E=-\partial_\beta\log Z$ holds on the grid
+\end{tightitemize}}
+
+\vspace{1.5mm}
+\head{Accuracy and cost}
+{\scriptsize
+\begin{tightitemize}
+\item $0.1$\,s per temperature for $M=2^{16}$
+\item Thermodynamics extrapolated in $\Delta\tau$ from grids $M$ and $2M$
+\item Checked against the exactly solvable $q=2$ case
+\end{tightitemize}}
+\end{column}
+
+\begin{column}{0.515\textwidth}
+\head{The loop}
+\begin{lstlisting}
+for it in range(max_iter):
+    Sigma_w = grid.to_freq(J**2 * G_tau**3)   # closure
+    G_new = 1 / (-1j * grid.w_lat - Sigma_w)  # Dyson
+    G_new = 1j * G_new.imag                   # symmetry
+    if norm(G_new - G_w) < tol * norm(G_w):
+        break
+    G_w = (1 - x) * G_w + x * G_new           # damping
+    G_tau = grid.to_time(G_w).real
+\end{lstlisting}
+
+\vspace{1.5mm}
+\headB{The three ingredients}
+{\scriptsize
+\begin{tightitemize}
+\item \textbf{Closure} in $\tau$, \textbf{Dyson} in $\omega_n$: each is a pointwise operation
+\item \textbf{Symmetry}: $G(\tau)=G(\beta-\tau)$ for Majoranas, equivalently $G(i\omega_n)$ is purely imaginary
+\item \textbf{Damping}: $x=\tfrac12$; the next slide shows why $x=1$ is not an option
+\end{tightitemize}}
+
+\vspace{1.5mm}
+\headC{Start and stop}
+{\scriptsize
+\begin{tightitemize}
+\item Start from $G(\tau)=\tfrac12$, or from the solution at a neighbouring temperature
+\item Stop when the relative change of $G$ falls below $10^{-12}$
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 5 -- why it converges
+% ============================================================
+\begin{frame}{Why the iteration converges}
+\vspace{-2.5mm}
+\centerline{\includegraphics[width=0.985\textwidth]{\figdir/fig_iteration.pdf}}
+
+\vspace{0.5mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.49\textwidth}
+\head{Damping}
+{\scriptsize
+\begin{tightitemize}
+\item Linearise the map $G\mapsto1/(-i\omega_n-\Sigma[G])$ on the solution: this is the ladder kernel acting
+on functions of one time
+\item A mode with eigenvalue $k$ is multiplied by $1-x(1-k)$ per step
+\item All $k$ are negative; the lowest passes $-1$ at $\beta J=9.2$ and drifts towards
+$k_c(\tfrac12)=-\tfrac{3\pi}{4}$. So $x=1$ fails at low $T$, and $x=\tfrac12$ works at any $T$
+\end{tightitemize}}
+\end{column}
+\begin{column}{0.49\textwidth}
+\headB{Majorana symmetry}
+{\scriptsize
+\begin{tightitemize}
+\item Perturbations odd under $\tau\to\beta-\tau$ are unphysical, but rounding errors excite them
+\item There the lowest eigenvalue keeps growing: $-2.9$, $-7.1$, $-12.2$ at $\beta J=20$, $100$, $400$
+\item Projecting each iterate onto $G(\tau)=G(\beta-\tau)$ removes that sector. Without it, $x$ has to be
+reduced as $T$ is lowered
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 6 -- imaginary time
+% ============================================================
+\begin{frame}{The solution in imaginary time: from free fermions to the conformal regime}
+\vspace{-2.5mm}
+\centerline{\includegraphics[width=0.985\textwidth]{\figdir/fig_gtau.pdf}}
+
+\vspace{0.3mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.30\textwidth}
+\head{Two regimes}
+{\scriptsize
+\begin{tightitemize}
+\item $J\tau\ll1$:\ \ $G\to\tfrac12$, free Majoranas
+\item $J\tau\gg1$: drop $-i\omega_n$ in the Dyson equation, which leaves
+$\int\! d\tau'\,G(\tau-\tau')\,\Sigma(\tau'-\tau'')=-\delta(\tau-\tau'')$
+\end{tightitemize}}
+\end{column}
+\begin{column}{0.335\textwidth}
+\headB{Conformal solution}
+{\scriptsize\raggedright
+\vspace{0.8mm}
+\centerline{$G_c(\tau)=b\,\Big[\dfrac{\pi}{\beta\sin(\pi\tau/\beta)}\Big]^{2\Delta}$}
+\vspace{1mm}
+with $\Delta=1/q=\tfrac14$ and $J^2b^q\pi=(\tfrac12-\Delta)\tan\pi\Delta$,\\ i.e.\ $b=(4\pi)^{-1/4}J^{-1/2}$\par}
+\end{column}
+\begin{column}{0.325\textwidth}
+\headC{Why this form}
+{\scriptsize
+\begin{tightitemize}
+\item The truncated equations are invariant under $\tau\to f(\tau)$,
+$G\to f'(\tau)^\Delta f'(\tau')^\Delta\,G(f(\tau),f(\tau'))$; $f=\tan(\pi\tau/\beta)$ gives $G_c$
+\item Numerics: $G(\beta/2)$ is $0.5\%$ below $G_c$ at $\beta J=100$; the gap closes as $1/(\beta J)$
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 7 -- thermodynamics
+% ============================================================
+\begin{frame}{Thermodynamics from the converged solution}
+\vspace{-2.5mm}
+\centerline{\includegraphics[width=0.985\textwidth]{\figdir/fig_thermo.pdf}}
+
+\vspace{0.3mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.575\textwidth}
+\head{Formulas, per Majorana}
+{\scriptsize
+\begin{align*}
+\log Z&=\tfrac12\ln2+\tfrac12\sum_n\ln\!\Big[1+\frac{\Sigma(i\omega_n)}{i\omega_n}\Big]
+-\frac\beta2\int_0^\beta\!\! d\tau\,\Big[\Sigma\,G-\frac{J^2}{q}\,G^q\Big]\\[-1pt]
+E&=-\frac{J^2}{q}\int_0^\beta\!\! d\tau\,G(\tau)^q=\frac1q\,\partial_\tau G(0^+),\qquad S=\log Z+\beta E
+\end{align*}}
+\end{column}
+\begin{column}{0.405\textwidth}
+\headB{Low-temperature constants, $q=4$}
+{\scriptsize
+\begin{tightitemize}
+\item $E_0=-0.04063\,J$,\quad $S_0=0.23242$,\quad $C=\gamma T$ with $\gamma=0.396/J$
+\item $S_0$ reproduces the exact
+$\tfrac12\ln2-\int_0^{1/q}\!dx\,\pi(\tfrac12-x)\tan\pi x=0.232424$
+\item $S_0>0$ (limit $N\to\infty$ first) and $C\propto T$ are the thermodynamic signatures of the conformal regime
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 8 -- real frequencies
+% ============================================================
+\begin{frame}{Real frequencies: the spectral function}
+\vspace{-2.5mm}
+\centerline{\includegraphics[width=0.985\textwidth]{\figdir/fig_spectral.pdf}}
+
+\vspace{0.3mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.48\textwidth}
+\head{The same equations on the real axis}
+{\scriptsize
+\begin{align*}
+G^>(t)&=\textstyle\int\! d\omega\,\rho(\omega)\,[1-n_F(\omega)]\,e^{-i\omega t}\\[1pt]
+\Sigma^>(t)&=J^2\,[G^>(t)]^{3}\\[1pt]
+\Sigma^R(\omega)&=-i\textstyle\int_0^\infty\! dt\,e^{i\omega t}\,[\Sigma^>(t)+\Sigma^>(-t)]\\[1pt]
+\rho(\omega)&=-\tfrac1\pi\,\mathrm{Im}\,[\omega+i0-\Sigma^R(\omega)]^{-1}
+\end{align*}}
+\end{column}
+\begin{column}{0.5\textwidth}
+\headB{What it shows}
+{\scriptsize
+\begin{tightitemize}
+\item $T=0$:\ \ $\rho=b/\sqrt{\pi|\omega|}=0.2996/\sqrt{J|\omega|}$, a power law with no quasiparticle peak
+\item $T>0$: the divergence is cut off at $\rho(0)\simeq0.50/\sqrt{JT}$, and $\rho\sqrt{JT}$ depends on
+$\omega/T$ only
+\item Iterating on $\rho$ needs two FFTs per step and no analytic continuation. $G(\tau)$ rebuilt from
+$\rho$ matches the Matsubara solution to $10^{-6}$
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 9 -- tensor models
+% ============================================================
+\begin{frame}{What is specific to the tensor models}
+\vspace{-2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.63\textwidth}
+\head{Gurau--Witten: four coupled equations}
+{\scriptsize
+\[
+G_c(i\omega_n)^{-1}=-i\omega_n-\Sigma_c(i\omega_n),\qquad
+\Sigma_c(\tau)=J^2\prod_{c'\neq c}G_{c'}(\tau)
+\]
+\begin{tightitemize}
+\item $G_c=G$ for $c=0,\dots,3$ gives the SYK equation. Is it the only solution?
+\item Infrared: $G_c=b_c\,|\tau|^{-2\Delta_c}$ requires $\sum_c\Delta_c=1$ and
+$J^2\pi\prod_{c'}b_{c'}=(\tfrac12-\Delta_c)\tan\pi\Delta_c$ for every $c$.
+The right-hand side is monotonic in $\Delta_c$, hence all $\Delta_c=\tfrac14$
+\item Numerics (right): four different starting functions end on the SYK solution, to $10^{-13}$
+\end{tightitemize}}
+
+\vspace{2mm}
+\headB{A trap}
+{\scriptsize
+\begin{tightitemize}
+\item For $\beta J\gtrsim21$ the four equations have a second solution, in which two pairs of colours carry
+opposite $\tau$-odd parts. It violates $G_c(\tau)=G_c(\beta-\tau)$, which is exact for Majoranas
+\item Unconstrained iteration runs into it; imposing the symmetry on every iterate removes it
+\end{tightitemize}}
+
+\vspace{2mm}
+\headC{Klebanov--Tarnopolsky}
+{\scriptsize
+\begin{tightitemize}
+\item One tensor and one $G$: the leading-order equation is the SYK equation with $J=g\,N^{3/2}$
+\item Nothing new to solve at this order; the difference from SYK shows up at finite size (next slide)
+\end{tightitemize}}
+\end{column}
+\begin{column}{0.345\textwidth}
+\centering
+\vspace{1mm}
+\includegraphics[width=\linewidth]{\figdir/fig_colours.pdf}
+
+\vspace{-0.5mm}
+{\scriptsize\raggedright
+Spread between the four colours during the iteration ($x=\tfrac12$), from four different trial functions.
+The slopes follow from the kernel: a colour-asymmetric mode shrinks by $1-x\,(1-|k|/3)$ per step.\par}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 10 -- finite N
+% ============================================================
+\begin{frame}{Check against exact diagonalisation at finite size}
+\vspace{-2.5mm}
+\centerline{\includegraphics[width=0.985\textwidth]{\figdir/fig_finite_n.pdf}}
+
+\vspace{0.3mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.44\textwidth}
+\head{What was diagonalised}
+{\scriptsize
+\begin{tightitemize}
+\item SYK, $N=24$: average over 16 disorder samples
+\item KT, $N=3$: 27 Majoranas, $2^{13}$ states in 40 symmetry sectors
+\item GW, $n=2$: 32 Majoranas, $2^{16}$ states in 1160 sectors, the largest of dimension 332
+\end{tightitemize}}
+\end{column}
+\begin{column}{0.54\textwidth}
+\headB{What it shows}
+{\scriptsize
+\begin{tightitemize}
+\item High $T$: all three approach the large-$N$ curve; $\mathrm{Tr}\,H^2$ is $0.77$, $0.74$ and $1$ times
+its large-$N$ value
+\item SYK follows the solution down to $\beta J\approx5$; below that, corrections grow like $\beta J/N$
+\item $N=3$ and $n=2$ are far from large: gaps of $0.14\,J$ and $0.20\,J$ open, and
+$E_0/N_{\rm M}=-0.057\,J$ and $-0.083\,J$ against $-0.0406\,J$
+\end{tightitemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% FRAME 11 -- code and references
+% ============================================================
+\begin{frame}[fragile]{Code map and references}
+\vspace{-2mm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.56\textwidth}
+\head{Files (Python with NumPy and SciPy)}
+
+\vspace{0.5mm}
+{\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\ttfamily\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.7\linewidth}@{}}
+\toprule
+syk\_sd.py & imaginary-time solver for any even $q$, thermodynamics, conformal formulas, four-colour GW solver, stability kernel\\
+syk\_sd\_real.py & real-frequency solver, $\rho(\omega)$\\
+finite\_n.py & SYK, KT and GW Hamiltonians, block diagonalisation, $G(\tau)$, $E$, $S$\\
+run\_finite\_n.py & the exact-diagonalisation data (15 minutes)\\
+make\_figures.py & every figure in these slides (10 seconds)\\
+tests.py & 20 checks (35 seconds)\\
+\bottomrule
+\end{tabular}}
+
+\vspace{2.5mm}
+\headB{Three lines to start}
+\begin{lstlisting}
+import syk_sd as sd
+sol = sd.solve(beta=50.0, J=1.0, q=4, M=2**14)
+print(sd.thermodynamics(sol))     # E, S, F per Majorana
+\end{lstlisting}
+\end{column}
+\begin{column}{0.415\textwidth}
+\head{References}
+
+\vspace{0.5mm}
+{\scriptsize\raggedright
+\begin{itemize}\setlength\itemsep{1.6pt}
+\item Maldacena, Stanford, PRD \textbf{94}, 106002 (2016), arXiv:1604.07818: conventions, conformal solution, kernel, iteration
+\item Gu, Qi, Stanford, arXiv:1609.07832: low-temperature constants
+\item Witten, \emph{An SYK-like model without disorder}, arXiv:1610.09758
+\item Gurau, \emph{The complete $1/N$ expansion of a SYK-like tensor model}, arXiv:1611.04032
+\item Klebanov, Tarnopolsky, PRD \textbf{95}, 046004 (2017), arXiv:1611.08915; the $O(N)^3$ tensor model: Carrozza, Tanasa, arXiv:1512.06718
+\item Klebanov, Popov, Tarnopolsky, \emph{TASI lectures on large $N$ tensor models}, arXiv:1808.09434
+\item Bonzom, Lionni, Tanasa, arXiv:1702.06944; Bonzom, Nador, Tanasa, arXiv:1903.01723: subleading orders
+\item Klebanov, Milekhin, Popov, Tarnopolsky, arXiv:1802.10263: spectra of the tensor models
+\end{itemize}}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}
